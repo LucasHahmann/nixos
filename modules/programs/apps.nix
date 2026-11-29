@@ -29,6 +29,8 @@ in
     thunderbird
     pika-backup
     siril
+    podman-desktop
     unstable.photocraft # Bildbearbeitung (PSD), github.com/storytold/photocraft
+    unstable.filmcraft
   ];
 }

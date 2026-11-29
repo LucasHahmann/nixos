@@ -22,6 +22,20 @@
   '';
   security.polkit.enable = true; # OBS lädt das Modul bei Bedarf über pkexec
 
+  # Razer Kiyo Pro (1532:0e05) friert nach einigen Sekunden ein, wenn USB-Stromsparen
+  # aktiv ist: USB-3-Link-Power-Management (U1/U2) abschalten (Quirk "k" = NO_LPM) …
+  boot.kernelParams = [ "usbcore.quirks=1532:0e05:k" ];
+  # … und Autosuspend für die Kamera deaktivieren. Erst beim Binden von uvcvideo,
+  # weil der Treiber beim Laden selbst wieder Autosuspend ("auto") einschaltet.
+  #
+  # Feste Gerätenamen für OBS (statt /dev/videoN, das sich je nach angesteckten
+  # Geräten verschiebt). index 0 = eigentlicher Bildknoten, nicht der Metadaten-Knoten.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0e05", ATTR{index}=="0", SYMLINK+="video-kiyo"
+    SUBSYSTEM=="video4linux", ATTRS{idVendor}=="0fd9", ATTR{index}=="0", SYMLINK+="video-elgato"
+    ACTION=="bind", SUBSYSTEM=="usb", DRIVER=="uvcvideo", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0e05", RUN+="${pkgs.runtimeShell} -c 'echo on > /sys%p/../power/control'"
+  '';
+
   # Stream Deck: KDE-Variante + udev-Regeln für den Gerätezugriff ohne root
   programs.streamcontroller.enable = true;
 
