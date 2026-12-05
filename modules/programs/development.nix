@@ -18,6 +18,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    sqlitebrowser
     vscodium
     claude-code
     python3
