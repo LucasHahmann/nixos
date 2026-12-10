@@ -22,6 +22,7 @@
     vscodium
     claude-code
     python3
+    angryipscanner
     gh # GitHub-CLI: `gh auth login` richtet die Zugangsdaten für git push ein
 
     # Laufzeit für Claude-Code-Plugins
