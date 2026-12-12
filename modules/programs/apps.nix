@@ -14,6 +14,7 @@ in
 
   environment.systemPackages = with pkgs; [
     keepassxc
+    rar
     discord
     vlc
     filezilla
