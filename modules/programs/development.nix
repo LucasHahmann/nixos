@@ -18,6 +18,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    llama-cpp-vulkan
     sqlitebrowser
     vscodium
     claude-code
