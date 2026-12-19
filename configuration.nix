@@ -32,6 +32,7 @@
     ./modules/programs/gaming.nix
     ./modules/programs/streaming.nix
     ./modules/programs/citrix-workspace.nix
+    ./modules/programs/local-ai.nix
 
     # Benutzer
     ./modules/users/lhahmann.nix
