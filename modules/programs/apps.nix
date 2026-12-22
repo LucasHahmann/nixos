@@ -12,11 +12,16 @@ in
 {
   programs.firefox.enable = true;
 
+  # MakeMKV braucht SCSI-Generic-Zugriff auf das optische Laufwerk
+  boot.kernelModules = [ "sg" ];
+
   environment.systemPackages = with pkgs; [
     keepassxc
     rar
     discord
     vlc
+    unstable.makemkv # DVD/Blu-ray rippen (stable-Hash von 1.18.4 kaputt)
+    handbrake # Video-Transcoding
     filezilla
     btop
     pavucontrol
