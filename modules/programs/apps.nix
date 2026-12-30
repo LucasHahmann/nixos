@@ -16,6 +16,7 @@ in
   boot.kernelModules = [ "sg" ];
 
   environment.systemPackages = with pkgs; [
+    element-desktop
     keepassxc
     rar
     discord
