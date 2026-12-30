@@ -9,20 +9,6 @@
 { ... }:
 
 let
-  ntfsMount = uuid: {
-    device = "/dev/disk/by-uuid/${uuid}";
-    fsType = "ntfs3";
-    options = [
-      "nofail" # Boot nicht blockieren, wenn die Platte fehlt
-      "x-systemd.device-timeout=5s"
-      "uid=1000" # gehört lhahmann
-      "gid=100" # Gruppe users
-      "umask=022"
-      "windows_names" # verhindert Dateinamen, die Windows nicht kann
-      "noatime"
-    ];
-  };
-
   # Zusatzoptionen für die NVMe (btrfs). Werden mit den Optionen aus
   # hardware-configuration.nix (subvol=@…) zusammengeführt.
   # zstd:1 statt zstd:3: doppelt so schnelles Schreiben, nur ~8 % weniger Platzersparnis.
@@ -42,8 +28,17 @@ in
     neededForBoot = true; # Logs schon ab dem frühen Boot sichern
   };
 
-  # Samsung 840 EVO 250GB – NTFS
-  fileSystems."/mnt/data" = ntfsMount "626E82406E820CCB";
+  # Samsung 840 EVO 250GB – btrfs (Label "Data")
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-uuid/6663054b-ae31-4ff3-af10-6febbff86706";
+    fsType = "btrfs";
+    options = [
+      "nofail" # Boot nicht blockieren, wenn die Platte fehlt
+      "x-systemd.device-timeout=5s"
+      "noatime"
+      "compress=zstd"
+    ];
+  };
 
   # SanDisk 240GB – btrfs (Label "Games"), Steam-Bibliothek
   fileSystems."/mnt/games" = {

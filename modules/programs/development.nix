@@ -5,6 +5,7 @@
   programs.vim.enable = true;
 
   virtualisation.docker.enable = true;
+  virtualisation.docker.enableOnBoot = false; # startet erst beim ersten docker-Befehl (Socket)
   virtualisation.docker.storageDriver = "btrfs";
 
   programs.git = {
