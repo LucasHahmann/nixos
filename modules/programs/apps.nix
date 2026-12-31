@@ -12,6 +12,15 @@ in
 {
   programs.firefox.enable = true;
 
+  # Standardprogramme für Videodateien
+  xdg.mime.defaultApplications = {
+    "video/mp4" = "vlc.desktop";
+    # optional weitere Formate:
+    "video/x-matroska" = "vlc.desktop"; # mkv
+    "video/webm" = "vlc.desktop";
+    "video/quicktime" = "vlc.desktop"; # mov
+  };
+
   # MakeMKV braucht SCSI-Generic-Zugriff auf das optische Laufwerk
   boot.kernelModules = [ "sg" ];
 
