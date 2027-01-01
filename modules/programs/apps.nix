@@ -25,7 +25,15 @@ in
   boot.kernelModules = [ "sg" ];
 
   environment.systemPackages = with pkgs; [
-    stoat-desktop
+    (symlinkJoin {
+      name = "stoat-desktop";
+      paths = [ stoat-desktop ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/stoat-desktop \
+          --add-flags "--force-server=https://stoat.hahmann-trier.de"
+      '';
+    })
     element-desktop
     keepassxc
     rar
