@@ -25,6 +25,7 @@ in
   boot.kernelModules = [ "sg" ];
 
   environment.systemPackages = with pkgs; [
+    stoat-desktop
     element-desktop
     keepassxc
     rar
